@@ -1,14 +1,32 @@
 import * as mathFunc from "/scripts/mathFunctions.js";
+import * as magicNumbers from "/scripts/nums.js";
 
-const addChat = (msg, who) => {
+const goodBtn = document.querySelector(".good"),
+  badBtn = document.querySelector(".bad");
+
+const addChat = async (msg, tone) => {
   const mainChat = document.getElementById("main-chat");
-  if (who === "user") {
-    let adder = document.createElement("div");
-    adder.innerText = msg;
-    adder.classList.add("chat", "user");
-    mainChat.append(adder);
-  }
+
+  goodBtn.disabled = badBtn.disabled = true;
+
+  let adder = document.createElement("div");
+  adder.innerText = msg;
+  adder.classList.add("chat", "user");
+  mainChat.append(adder);
   mainChat.scrollTop = mainChat.scrollHeight;
+
+  await new Promise((wait) => setTimeout(wait, magicNumbers.waitTime));
+
+  adder = document.createElement("div");
+  adder.innerText = "Thinking";
+  adder.classList.add("chat", "bot");
+  mainChat.append(adder);
+
+  await new Promise((wait) => setTimeout(wait, magicNumbers.waitTime));
+
+  adder.innerText = await getRandomResponse(tone + "-responses");
+
+  goodBtn.disabled = badBtn.disabled = false;
 };
 
 /*
@@ -32,12 +50,9 @@ const getRandomResponse = async (tone) => {
   return responses[tone][mathFunc.getRandomNum(0, responses[tone].length - 1)];
 };
 
-const goodBtn = document.querySelector(".good"),
-  badBtn = document.querySelector(".bad");
-
 goodBtn.addEventListener("click", async () => {
-  addChat(await getRandomResponse(goodBtn.classList.item(0)), "user");
+  addChat(await getRandomResponse(goodBtn.dataset.ano), goodBtn.dataset.ano);
 });
 badBtn.addEventListener("click", async () => {
-  addChat(await getRandomResponse(badBtn.classList.item(0)), "user");
+  addChat(await getRandomResponse(badBtn.dataset.ano), badBtn.dataset.ano);
 });
