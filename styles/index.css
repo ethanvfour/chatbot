@@ -1,0 +1,65 @@
+body {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #db4b80;
+  background: radial-gradient(
+    circle,
+    rgba(219, 75, 128, 1) 0%,
+    rgba(148, 187, 233, 1) 100%
+  );
+}
+
+#main-area {
+  height: 75%;
+  width: 80%;
+  border: black 5px solid;
+  background-color: white;
+  box-shadow: 5px 5px 5px grey;
+  display: flex;
+  flex-direction: column;
+}
+
+#main-chat {
+  height: 80%;
+  overflow-y: scroll;
+}
+
+#chat-area {
+  height: 20%;
+  width: auto;
+  border-top: rgb(0, 0, 0) 5px solid;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: rgb(255, 255, 255);
+}
+
+button {
+  height: 50%;
+  width: 300px;
+  border-radius: 50px;
+  transition: all 0.5s;
+  border-style: none;
+  background-color: rgb(143, 143, 143);
+}
+
+button.good:hover {
+  background-color: rgb(14, 206, 62);
+}
+button.bad:hover {
+  background-color: rgb(255, 0, 0);
+}
+
+.chat
+{
+    display: flex;
+}
+
+.bot
+{
+    justify-content: left;
+}
