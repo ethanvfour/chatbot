@@ -10,30 +10,43 @@ const addChat = async (msg, tone) => {
   goodBtn.disabled = badBtn.disabled = true;
 
   let adder = document.createElement("div");
-  adder.innerText = msg;
   adder.classList.add("chat", "user");
+  adder.innerHTML = `
+  <div class="header">
+    <img src="/images/user.png" alt="User's image"/>
+    <p>User</p>
+  </div>
+  <div class="message-area">
+    <p id="chat-literal">${msg}</p>
+  </div>
+  `;
   mainChat.append(adder);
   mainChat.scrollTop = mainChat.scrollHeight;
 
   await new Promise((wait) => setTimeout(wait, magicNumbers.waitTime));
 
   adder = document.createElement("div");
-  adder.innerText = "Thinking";
   adder.classList.add("chat", "bot");
+  adder.innerHTML = `
+  <div class="header">
+    <img src="/images/bot.png" alt="User's image"/>
+    <p>ChatBot!</p>
+  </div>
+  <div class="message-area">
+    <p id="chat-literal">Thinking</p>
+  </div>
+  `;
   mainChat.append(adder);
 
   await new Promise((wait) => setTimeout(wait, magicNumbers.waitTime));
 
-  adder.innerText = await getRandomResponse(tone + "-responses");
+  adder.querySelector("#chat-literal").innerHTML = await getRandomResponse(
+    tone + "-responses"
+  );
 
   goodBtn.disabled = badBtn.disabled = false;
 };
 
-/*
-    <div class="chat user">
-           
-        </div>
-*/
 const getRandomResponse = async (tone) => {
   let responses = undefined;
   try {

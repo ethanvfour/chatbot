@@ -13,6 +13,10 @@ body {
   );
 }
 
+hr{
+  width: 5px;
+}
+
 #main-area {
   height: 80vh; /* Use viewport height for a reliable container */
   width: 80vw;
@@ -62,6 +66,7 @@ button.bad:hover {
 .chat {
   display: flex;
   min-height: 100px;
+  max-height: 100px;
   width: 50%;
   border: black 2px solid;
   margin-bottom: 10px;
@@ -84,4 +89,38 @@ button.bad:hover {
 .fonty
 {
   font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
+}
+
+.header
+{
+  display: flex;
+  flex-direction: row;
+  justify-content:left;
+  min-height: calc(20% - 3px);
+  /* border: blue 3px solid; */
+  width: 100%;
+  padding : 15px;
+}
+
+.header p, .header img
+{
+  display: block;
+  margin: 0 0 0 20px;
+  padding: 5px 0 0 0;
+  object-fit: cover;
+}
+
+
+
+.message-area
+{
+  min-height: 80%;
+  border-top: black 3px solid; 
+      width: 100%;
+    
+}
+
+#chat-literal
+{
+  padding : 5px;
 }
