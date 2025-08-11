@@ -1,11 +1,10 @@
 import * as helperFunc from "/scripts/helperFunctions.js";
 import * as magicNumbers from "/scripts/nums.js";
 
-const goodBtn = document.querySelector(".good"),
-  badBtn = document.querySelector(".bad");
-
+const sumbitBtn = document.getElementById("send");
+const chatBox = document.getElementById("user-message");
 const addChat = async (msg, tone) => {
-  goodBtn.disabled = badBtn.disabled = true;
+  sumbitBtn.disabled = true;
   const mainChat = document.getElementById("main-chat");
 
   let adder = document.createElement("div");
@@ -39,7 +38,7 @@ const addChat = async (msg, tone) => {
     <p>ChatBot!</p>
   </div>
   <div class="message-area">
-    <p id="chat-literal">Thinking</p>
+    <p id="chat-literal">Thinking...</p>
   </div>
   `;
   mainChat.append(adder);
@@ -55,7 +54,7 @@ const addChat = async (msg, tone) => {
     await helperFunc.waitThisLong(20);
   }
 
-  goodBtn.disabled = badBtn.disabled = false;
+  sumbitBtn.disabled = false;
 };
 
 const getRandomResponse = async (tone) => {
@@ -76,12 +75,17 @@ const getRandomResponse = async (tone) => {
   ];
 };
 
-goodBtn.addEventListener("click", async () => {
-  addChat(await getRandomResponse(goodBtn.dataset.ano), goodBtn.dataset.ano);
+sumbitBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  let msg = chatBox.value;
+  chatBox.value = "";
+  let tone = "good";//find tone later
+  /*
+  tone alrgoithm ting
+  */
+  addChat(msg, tone);
 });
-badBtn.addEventListener("click", async () => {
-  addChat(await getRandomResponse(badBtn.dataset.ano), badBtn.dataset.ano);
-});
+
 document.querySelector(".fonty").addEventListener("click", () => {
   location.reload();
 });
